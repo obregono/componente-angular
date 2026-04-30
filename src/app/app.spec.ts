@@ -1,23 +1,29 @@
 import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+// 1. Corregimos el import para traer AppComponent
+import { AppComponent } from './app';
 
-describe('App', () => {
+describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      // 2. Usamos AppComponent en los imports
+      imports: [AppComponent],
     }).compileComponents();
   });
 
   it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
+    // 3. Creamos el componente usando la clase correcta
+    const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
 
   it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+    // 4. Actualizamos aquí también
+    const fixture = TestBed.createComponent(AppComponent);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, mi-app');
+    
+    // NOTA: Cambié el texto esperado aquí para que coincida con tu app.html real
+    expect(compiled.querySelector('h1')?.textContent).toContain('Mi Primera Aplicación en Angular');
   });
 });

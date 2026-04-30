@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+// Borramos la línea de import de RouterOutlet
+import { TarjetaComponent } from './tarjeta/tarjeta';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  // Borramos RouterOutlet de este arreglo
+  imports: [TarjetaComponent], 
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('mi-app');
+export class AppComponent {
+  title = 'mi-app';
 }
